@@ -4,9 +4,9 @@ import sys
 from collections import Counter, defaultdict, deque
 for file in os.scandir('/input'):
     sys.stdout = open(file.path.replace('in', 'out'), "w")
-    for rows in open(file).read().split(' ')[1:]:
+    for rows in open(file.path).read().split(' ')[1:]:
         rows = rows[rows.find('\n') + 1:]
-        dist = [-(row in "S.") for row in rows + rows.find('\n') * '\n']
+        dist = [-(row in "S.") for row in rows + '\n' * rows.find('\n')]
         queue = deque([rows.find("E")])
         while queue:
             node = queue.popleft()

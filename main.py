@@ -11,7 +11,7 @@ for path in os.scandir('/input'):
         queue = deque([rows.find('E')])
         while queue:
             node = queue.popleft()
-            for nxt in node + rows.find('\n') + 1, node - rows.find('\n') - 1, node - 1, node + 1:
+            for nxt in rows.find('\n') + node + 1, node + 1, node - rows.find('\n') - 1, node - 1:
                 if dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
